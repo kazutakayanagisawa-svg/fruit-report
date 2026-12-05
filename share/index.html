@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<title>日報 Beeper 送信</title>
+<style>
+:root{--bg:#f6f5f2;--card:#fff;--ink:#1d1d1f;--sub:#6b6b70;--line:#e3e1dc;--accent:#6a3fd1;--accent-ink:#fff;--ok:#1a8f5a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141416;--card:#1f1f23;--ink:#f2f2f4;--sub:#a0a0a8;--line:#33333a;--accent:#9b7bff;--accent-ink:#141416;--ok:#4fd39a}}
+:root[data-theme="dark"]{--bg:#141416;--card:#1f1f23;--ink:#f2f2f4;--sub:#a0a0a8;--line:#33333a;--accent:#9b7bff;--accent-ink:#141416;--ok:#4fd39a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;-webkit-text-size-adjust:100%}
+.wrap{max-width:640px;margin:0 auto;padding:16px 16px calc(32px + env(safe-area-inset-bottom))}
+h1{font-size:19px;margin:4px 0 2px}
+.meta{color:var(--sub);font-size:13px;margin:0 0 14px}
+.btns{position:sticky;top:0;z-index:2;background:var(--bg);padding:8px 0 10px;display:grid;gap:8px}
+button{appearance:none;border:0;border-radius:12px;padding:14px 12px;font:600 16px/1.2 inherit;font-family:inherit;cursor:pointer}
+.primary{background:var(--accent);color:var(--accent-ink);font-size:17px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.secondary{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+#st{min-height:1.4em;font-size:14px;color:var(--ok);margin:2px 0 0;text-align:center}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0}
+.card h2{font-size:14px;color:var(--sub);margin:0 0 8px;font-weight:600}
+pre{white-space:pre-wrap;word-break:break-word;margin:0;font:15px/1.65 inherit;font-family:inherit}
+figure{margin:0 0 12px}
+figure img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid var(--line);background:#fff}
+figcaption{font-size:12px;color:var(--sub);margin-top:4px}
+.how{font-size:13px;color:var(--sub)}
+.how ol{padding-left:1.3em;margin:6px 0 0}
+a{color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>予約日報を Beeper で送る</h1>
+  <p class="meta">2026/12/05 10:29 集計 ・ 画像 4 枚</p>
+
+  <div class="btns">
+    <button class="primary" id="b-all" type="button">Beeper へ（文章＋画像）</button>
+    <div class="row">
+      <button class="secondary" id="b-text" type="button">文章だけコピー</button>
+      <button class="secondary" id="b-img" type="button">画像だけ送る</button>
+    </div>
+    <p id="st" aria-live="polite"></p>
+  </div>
+
+  <div class="card"><h2>送る文章</h2><pre id="msg">本日朝集計分のFRUiT御堂筋の速報値になります。12月 623組/1,361名（前日比+60組/+128名）　卓稼働率 27.9%（前日比+2.7pt）・想定売上 ¥6,124,500（税込 ¥6,736,950/前日比+576,000円）　※前月同日（11/5）時点の11月は 711組/1,569名・卓稼働率 33.1%・想定売上 ¥7,056,500（税込 ¥7,762,150）でした（前月同日比-88組/-208名・-5.2pt）
+
+【本日のインサイト】この先1週間では12/8(火)が卓稼働率20.8%と最も手薄で、集客強化の重点日です。直近24時間の純増+60組は直近7日平均（+65組/日）並みで、予約は順調に積み上がっています。
+
+詳細（Web 版）：https://kazutakayanagisawa-svg.github.io/fruit-report/</pre></div>
+  <div class="card"><h2>添付する画像（長押しで保存も可）</h2><figure><img src='01_prev_month.png?v=202612051030' alt='前月同日との比較（食べ放題）' loading='lazy'><figcaption>前月同日との比較（食べ放題）</figcaption></figure><figure><img src='02_digest.png?v=202612051030' alt='今日のダイジェスト' loading='lazy'><figcaption>今日のダイジェスト</figcaption></figure><figure><img src='03_trend.png?v=202612051030' alt='予約数の推移' loading='lazy'><figcaption>予約数の推移</figcaption></figure><figure><img src='04_summary.png?v=202612051030' alt='日別サマリー' loading='lazy'><figcaption>日別サマリー</figcaption></figure></div>
+
+  <div class="card how"><h2>使い方</h2>
+    <ol>
+      <li>「Beeper へ（文章＋画像）」を押す → 共有メニューで <b>Beeper</b> を選ぶ</li>
+      <li>送り先に LINE の「ハナフル/柳香・弘太・カズ」を選ぶ → 入力欄に画像と文章が入った状態になる（ここではまだ送られません）</li>
+      <li>文章が入っていなければ、入力欄を長押しして「ペースト」（押した時点でコピー済み）</li>
+      <li>内容を確かめて送信</li>
+    </ol>
+    <p>Web 版（全ページ）：<a href="../">https://kazutakayanagisawa-svg.github.io/fruit-report/</a></p>
+  </div>
+</div>
+<script type="application/json" id="data">{"text": "本日朝集計分のFRUiT御堂筋の速報値になります。12月 623組/1,361名（前日比+60組/+128名）　卓稼働率 27.9%（前日比+2.7pt）・想定売上 ¥6,124,500（税込 ¥6,736,950/前日比+576,000円）　※前月同日（11/5）時点の11月は 711組/1,569名・卓稼働率 33.1%・想定売上 ¥7,056,500（税込 ¥7,762,150）でした（前月同日比-88組/-208名・-5.2pt）\n\n【本日のインサイト】この先1週間では12/8(火)が卓稼働率20.8%と最も手薄で、集客強化の重点日です。直近24時間の純増+60組は直近7日平均（+65組/日）並みで、予約は順調に積み上がっています。\n\n詳細（Web 版）：https://kazutakayanagisawa-svg.github.io/fruit-report/", "images": [{"src": "01_prev_month.png?v=202612051030", "name": "FRUiT日報_01_prev_month.png"}, {"src": "02_digest.png?v=202612051030", "name": "FRUiT日報_02_digest.png"}, {"src": "03_trend.png?v=202612051030", "name": "FRUiT日報_03_trend.png"}, {"src": "04_summary.png?v=202612051030", "name": "FRUiT日報_04_summary.png"}]}</script>
+<script>
+(() => {
+  const D = JSON.parse(document.getElementById('data').textContent);
+  const st = document.getElementById('st');
+  const say = (t) => { st.textContent = t; };
+  let files = [];
+  // 共有はボタンを押した瞬間に呼ぶ必要があるので、画像は先に読み込んでおく
+  const ready = Promise.all(D.images.map(async (im) => {
+    const r = await fetch(im.src, {cache: 'no-store'});
+    const b = await r.blob();
+    return new File([b], im.name, {type: b.type || 'image/png'});
+  })).then(fs => { files = fs; }).catch(() => say('画像の読み込みに失敗しました。再読み込みしてください'));
+
+  const copy = (t) => {
+    try { if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(t); } catch (e) {}
+    const ta = document.createElement('textarea'); ta.value = t; ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); } catch (e) {} ta.remove(); return Promise.resolve();
+  };
+  const share = (data) => {
+    if (!navigator.share) { say('この端末は共有メニューに対応していません。画像を長押しで保存して送ってください'); return; }
+    if (data.files && navigator.canShare && !navigator.canShare({files: data.files})) {
+      say('画像の共有に対応していません。長押しで保存してください'); return;
+    }
+    navigator.share(data).then(() => say('共有メニューを開きました（Beeper で送信前に内容を確認）'))
+      .catch(e => { if (e && e.name !== 'AbortError') say('共有できませんでした: ' + e.message); });
+  };
+
+  document.getElementById('b-all').onclick = () => {
+    copy(D.text);                       // 文章が落ちたとき用に、先にコピーしておく
+    if (!files.length) { say('画像の準備中です。数秒後にもう一度押してください'); ready; return; }
+    share({files, text: D.text});
+  };
+  document.getElementById('b-text').onclick = () => {
+    Promise.resolve(copy(D.text)).then(() => say('文章をコピーしました。Beeper の入力欄に貼り付けてください'));
+  };
+  document.getElementById('b-img').onclick = () => {
+    if (!files.length) { say('画像の準備中です。数秒後にもう一度押してください'); return; }
+    share({files});
+  };
+})();
+</script>
+</body>
+</html>
